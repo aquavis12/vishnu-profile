@@ -1,17 +1,28 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Vishnu Rachapudi — Cloud &amp; AI Blog</title>
     <link>https://www.vishnurachapudi.com/</link>
     <description>Technical articles on AWS, Generative AI, Cloud Security, DevOps, and Agentic AI by Vishnu Rachapudi — 15x AWS Certified Cloud Engineer.</description>
     <language>en-in</language>
-    <lastBuildDate>Sat, 14 Nov 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://www.vishnurachapudi.com/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.vishnurachapudi.com/profile.png</url>
       <title>Vishnu Rachapudi</title>
       <link>https://www.vishnurachapudi.com/</link>
     </image>
+
+    <item>
+      <title>AWS Amplify Gen 3</title>
+      <link>https://www.vishnurachapudi.com/blogs/aws-amplify-gen3/</link>
+      <description>Hands-on with AWS Amplify Gen 3 by Vishnu Rachapudi.</description>
+      <dc:creator>Vishnu Rachapudi</dc:creator>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0530</pubDate>
+      <category>AWS</category>
+      <category>Amplify</category>
+      <guid isPermaLink="true">https://www.vishnurachapudi.com/blogs/aws-amplify-gen3/</guid>
+    </item>
 
     <item>
       <title>Pen Test Your App in CI/CD with AWS Continuum</title>
