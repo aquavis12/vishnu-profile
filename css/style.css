@@ -4817,3 +4817,9 @@ html[data-theme="light"] .nav-cta:hover {
   text-wrap: pretty;
 }
 .hero-main .hero-sub strong { color: var(--text); font-weight: 600; }
+
+.yt-playlists{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1.25rem}
+.yt-playlists-label{flex:0 0 100%;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.yt-playlist-link{padding:.45rem .85rem;border:1px solid var(--accent);border-radius:999px;color:inherit;text-decoration:none;font-size:.9rem;background:var(--bg3)}
+.yt-playlist-link span{opacity:.7;font-size:.8rem}
+.yt-playlist-link:hover{background:var(--accent);color:#fff}
