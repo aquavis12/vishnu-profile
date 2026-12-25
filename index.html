@@ -362,7 +362,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <link rel="preload" as="image" href="https://www.vishnurachapudi.com/profile.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://m.media-amazon.com" crossorigin />
-  <link rel="stylesheet" href="css/style.min.css?v=20261225a" />
+  <link rel="stylesheet" href="css/style.min.css?v=20261225b" />
 </head>
 
 <body>
@@ -958,10 +958,10 @@
 
     </div>
 
-    <div class="talks-pager" id="talksPager" aria-label="Talks pagination">
+    <div class="talks-pager" id="talksPager" aria-label="Show older talks">
       <button class="talks-pager-btn" id="talksPrev" aria-label="Previous talks">‹ Prev</button>
       <span class="talks-pager-info" id="talksPageInfo">Page 1</span>
-      <button class="talks-pager-btn" id="talksNext" aria-label="More talks">Next ›</button>
+      <button class="talks-pager-btn" id="talksNext" aria-label="Show older talks" aria-expanded="false">Show older talks</button>
     </div>
   </div></div>
 </section>
@@ -1485,6 +1485,7 @@
 
     </div>
     </div>
+    <div class="media-more"><button class="talks-pager-btn" id="mediaMore" type="button" aria-expanded="false" aria-controls="mediaCarousel" hidden>Show older videos</button></div>
     <div class="yt-playlists" aria-label="YouTube playlists">
       <div class="yt-playlists-label">Playlists · @v-cloud-ai</div>
         <a class="yt-playlist-link" href="https://www.youtube.com/playlist?list=PLSydrLN1V4t4" target="_blank" rel="noopener noreferrer">▶ AWS Demos <span>· 3 videos</span></a>
@@ -2273,30 +2274,43 @@
     if (countEl) countEl.textContent = '🎤 ' + ordered.length + ' sessions';
 
     const perPage = 6;
-    const pages = Math.ceil(ordered.length / perPage);
-    let page = 0;
-
+    let expanded = false;
+    prev.hidden = true;
+    info.hidden = true;
     function render() {
-      ordered.forEach((row, i) => {
-        const onPage = i >= page * perPage && i < (page + 1) * perPage;
-        row.classList.toggle('is-hidden', !onPage);
-      });
-      info.textContent = 'Page ' + (page + 1) + ' / ' + pages;
-      prev.disabled = page === 0;
-      next.disabled = page >= pages - 1;
+      ordered.forEach((row, i) => row.classList.toggle('is-hidden', !expanded && i >= perPage));
+      const older = ordered.length - perPage;
+      next.hidden = older <= 0;
+      next.textContent = expanded ? 'Show fewer ▴' : 'Show ' + older + ' older talks ▾';
+      next.setAttribute('aria-expanded', String(expanded));
     }
-
-    prev.addEventListener('click', () => {
-      if (page > 0) { page--; render(); list.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
     next.addEventListener('click', () => {
-      if (page < pages - 1) { page++; render(); list.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      expanded = !expanded;
+      render();
+      if (!expanded) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-
     render();
   })();
 
-  /* ─── BLOG CATEGORY FILTERS ─── */
+  /* ─── MEDIA: collapse older videos ─── */
+  (function () {
+    const car = document.getElementById('mediaCarousel');
+    const btn = document.getElementById('mediaMore');
+    if (!car || !btn) return;
+    const cards = Array.from(car.querySelectorAll('.media-card'));
+    const keep = 9;
+    const older = cards.slice(keep);
+    if (!older.length) return;
+    let open = false;
+    function render() {
+      older.forEach(c => c.classList.toggle('is-older', !open));
+      btn.hidden = false;
+      btn.textContent = open ? 'Show fewer videos ▴' : 'Show ' + older.length + ' older videos ▾';
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', () => { open = !open; render(); if (!open) car.scrollTo({ left: 0, behavior: 'smooth' }); });
+    render();
+  })();  /* ─── BLOG CATEGORY FILTERS ─── */
   const blogFilterBtns = document.querySelectorAll('.blog-filter');
   const blogSlides = document.querySelectorAll('.blog-slide');
 
