@@ -91,3 +91,19 @@ section h2 { font-weight: 700; }
 .glance span { font-size: .8rem; color: var(--muted); line-height: 1.3; }
 .blog-slide.is-older, .award-card.is-older { display: none !important; }
 @media (max-width: 760px) { .glance { grid-template-columns: repeat(2, 1fr); } .glance li:last-child { grid-column: span 2; } }
+/* ── Flat cards: drop glass blur, use plain surfaces ── */
+.panel, .book-grid, .id-badge, .cert-card, .talk-card, .blog-slide, .award-card, .media-card, .gallery-item, .showcase-card, nav[role="navigation"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-theme="light"] .panel, html[data-theme="light"] .book-grid, html[data-theme="light"] .id-badge,
+html[data-theme="light"] .cert-card, html[data-theme="light"] .talk-card, html[data-theme="light"] .blog-slide,
+html[data-theme="light"] .award-card, html[data-theme="light"] .media-card, html[data-theme="light"] .gallery-item,
+html[data-theme="light"] .showcase-card {
+  background: #fff !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 1px 2px rgba(20,20,43,0.04) !important;
+}
+html[data-theme="light"] nav[role="navigation"] { background: rgba(255,255,255,0.96) !important; }
+.glance { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 760px) { .glance { grid-template-columns: repeat(2, 1fr); } .glance li:last-child { grid-column: auto; } }
