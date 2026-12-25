@@ -83,3 +83,11 @@ section h2 { font-weight: 700; }
 .yt-playlist-link:hover { background: var(--accent); color: #fff; }
 ::selection { background: rgba(79,70,229,0.22); }
 @media (prefers-reduced-motion: reduce) { .media-card:hover, .blog-slide:hover, .award-card:hover, .cert-card:hover { transform: none; } }
+/* ── At a glance strip ── */
+.glance { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: .75rem; margin: 1.5rem auto 0; padding: 0; }
+.glance a { display: flex; flex-direction: column; gap: .15rem; padding: .9rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg2); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+.glance a:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+.glance strong { font-family: var(--font-heading); font-size: 1.6rem; line-height: 1.1; color: var(--accent); }
+.glance span { font-size: .8rem; color: var(--muted); line-height: 1.3; }
+.blog-slide.is-older, .award-card.is-older { display: none !important; }
+@media (max-width: 760px) { .glance { grid-template-columns: repeat(2, 1fr); } .glance li:last-child { grid-column: span 2; } }

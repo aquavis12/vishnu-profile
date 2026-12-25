@@ -362,7 +362,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <link rel="preload" as="image" href="https://www.vishnurachapudi.com/profile.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://m.media-amazon.com" crossorigin />
-  <link rel="stylesheet" href="css/style.min.css?v=20261225b" />
+  <link rel="stylesheet" href="css/style.min.css?v=20261225c" />
 </head>
 
 <body>
@@ -374,10 +374,10 @@
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links">
-    <li><a href="#book">Books</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#talks">Talks</a></li>
+    <li><a href="#media">Videos</a></li>
     <li><a href="#blog">Writing</a></li>
     <li><a class="nav-cta" href="#connect">Let's Talk <span aria-hidden="true">↗</span></a></li>
   </ul>
@@ -444,7 +444,7 @@
           <ul class="showcase-list">
             <li><span class="sc-k">AWS Certified</span><span class="sc-v">15x · Golden Jacket</span></li>
             <li><span class="sc-k">Community</span><span class="sc-v">AWS Community Builder</span></li>
-            <li><span class="sc-k">Audience</span><span class="sc-v">10K+ followers</span></li>
+            <li><span class="sc-k">Audience</span><span class="sc-v">11K+ followers</span></li>
             <li><span class="sc-k">Also certified</span><span class="sc-v">CNCF · Azure · Oracle</span></li>
           </ul>
           <div class="showcase-foot">
@@ -459,6 +459,16 @@
     </div>
   </div>
 </header>
+<!-- ═══ AT A GLANCE ═══ -->
+<div class="wrap">
+  <ul class="glance" aria-label="At a glance">
+    <li><a href="#certifications"><strong>15×</strong><span>AWS certifications · Golden Jacket</span></a></li>
+    <li><a href="#talks"><strong id="glanceTalks">30+</strong><span>talks and sessions</span></a></li>
+    <li><a href="#media"><strong id="glanceVideos">30+</strong><span>YouTube videos</span></a></li>
+    <li><a href="#blog"><strong id="glanceBlogs">30+</strong><span>blog posts</span></a></li>
+    <li><a href="#book"><strong>2</strong><span>published books</span></a></li>
+  </ul>
+</div>
 
 <!-- ═══ BOOKS ═══ -->
 <section id="book" aria-labelledby="book-heading">
@@ -2337,7 +2347,39 @@
     });
   });
 
-  /* ─── HAMBURGER NAV ─── */
+  /* ─── AT A GLANCE counts + collapse long lists ─── */
+  (function () {
+    const set = (id, n) => { const el = document.getElementById(id); if (el && n) el.textContent = n; };
+    set('glanceTalks', document.querySelectorAll('#talks .talk-row').length);
+    set('glanceVideos', document.querySelectorAll('#mediaCarousel .yt-facade').length);
+    set('glanceBlogs', document.querySelectorAll('#blog .blog-slide').length);
+    function collapse(items, keep, noun, anchor, openOn) {
+      const older = items.slice(keep);
+      if (!older.length || !anchor) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'media-more';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'talks-pager-btn';
+      wrap.appendChild(btn);
+      anchor.insertAdjacentElement('afterend', wrap);
+      let open = false;
+      function render() {
+        older.forEach(el => el.classList.toggle('is-older', !open));
+        btn.textContent = open ? 'Show fewer ' + noun + ' ▴' : 'Show ' + older.length + ' more ' + noun + ' ▾';
+        btn.setAttribute('aria-expanded', String(open));
+      }
+      btn.addEventListener('click', () => { open = !open; render(); });
+      if (openOn) openOn(() => { open = true; render(); });
+      render();
+    }
+    const blogItems = Array.from(document.querySelectorAll('#blog .blog-slide'));
+    const blogHost = blogItems[0] && blogItems[0].parentElement;
+    collapse(blogItems, 12, 'posts', blogHost && (blogHost.closest('.blog-carousel-wrapper, .media-carousel-wrapper') || blogHost),
+      show => document.querySelectorAll('.blog-filter').forEach(b => b.addEventListener('click', () => { if (b.dataset.category !== 'all') show(); })));
+    const awards = Array.from(document.querySelectorAll('#awards .award-card'));
+    collapse(awards, 4, 'awards', awards[0] && awards[0].parentElement);
+  })();  /* ─── HAMBURGER NAV ─── */
   const hamburger = document.getElementById('navHamburger');
   const navLinksEl = document.querySelector('.nav-links');
   if (hamburger && navLinksEl) {
