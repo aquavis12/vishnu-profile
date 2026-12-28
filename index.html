@@ -362,7 +362,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <link rel="preload" as="image" href="https://www.vishnurachapudi.com/profile.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://m.media-amazon.com" crossorigin />
-  <link rel="stylesheet" href="css/style.min.css?v=20261225g" />
+  <link rel="stylesheet" href="css/style.min.css?v=20261225h" />
 </head>
 
 <body>
@@ -2429,7 +2429,7 @@
   /* ─── AT A GLANCE counts + collapse long lists ─── */
   (function () {
     const set = (id, n) => { const el = document.getElementById(id); if (el && n) el.textContent = n; };
-    set('glanceTalks', document.querySelectorAll('#talks .talk-row').length);
+    set('glanceTalks', document.querySelectorAll('#talks .talk-row:not([data-upcoming])').length);
     set('glanceVideos', document.querySelectorAll('#mediaCarousel .yt-facade').length);
     set('glanceBlogs', document.querySelectorAll('#blog .blog-slide').length);
     function collapse(items, keep, noun, anchor, openOn) {
