@@ -5,7 +5,7 @@
     <link>https://www.vishnurachapudi.com/</link>
     <description>Technical articles on AWS, Generative AI, Cloud Security, DevOps, and Agentic AI by Vishnu Rachapudi — 15x AWS Certified Cloud Engineer.</description>
     <language>en-in</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://www.vishnurachapudi.com/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.vishnurachapudi.com/profile.png</url>
@@ -13,6 +13,17 @@
       <link>https://www.vishnurachapudi.com/</link>
     </image>
 
+    <item>
+      <title>Don't Trust Your Agent. Fence It.</title>
+      <link>https://www.vishnurachapudi.com/blogs/aws-greenlight/</link>
+      <description>How I stopped a refund agent from issuing a ₹50,000 refund using AgentCore Gateway, Cedar policies, Bedrock Guardrails and AWS Greenlight.</description>
+      <dc:creator>Vishnu Rachapudi</dc:creator>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0530</pubDate>
+      <category>AWS</category>
+      <category>AgentCore</category>
+      <category>Agentic AI</category>
+      <guid isPermaLink="true">https://www.vishnurachapudi.com/blogs/aws-greenlight/</guid>
+    </item>
     <item>
       <title>Hands-On with AWS Context: Give Your AI Agents Business Meaning</title>
       <link>https://www.vishnurachapudi.com/blogs/aws-context/</link>
